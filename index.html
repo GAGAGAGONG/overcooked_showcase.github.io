@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Overcooked Exhibition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="index.css">
+    <!-- Using a CDN for icons since I don't have the user's kit -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+        integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- Model Viewer -->
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar-area">
+        <div class="container navbar-container">
+            <div class="logo">
+                <img src="assets/img/overcooked_logo.png" alt="Overcooked Logo" class="nav-logo" style="height: 50px;">
+            </div>
+            <div class="hamburger">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#" class="active">Home</a></li>
+                    <li><a href="showcase.html">Showcase</a></li>
+                    <li><a href="activities.html">Activities</a></li>
+                    <li><a href="evaluation.html">Evaluation</a></li>
+                    <li class="dropdown">
+                        <a href="#" class="dropbtn">About Us</a>
+                        <div class="dropdown-content">
+                            <a href="aboutus-ourteam.html">Our Team</a>
+                            <a href="aboutus-ourEx.html">Our Exhibition</a>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <img src="assets/decoration/radial%2075f5.png" class="hero-decoration top-left" alt="">
+        <img src="assets/decoration/radial%2075f5.png" class="hero-decoration right-middle" alt="">
+
+        <div class="container hero-content">
+            <div class="hero-image-wrapper animate-fade-up delay-5">
+                <model-viewer src="assets/img/exhibition%203d.glb" alt="Overcooked Exhibition Logo 3D" auto-rotate
+                    camera-controls ar shadow-intensity="1" class="hero-group-photo">
+
+
+                    <!-- Comment Bubbles Container -->
+                    <div id="bubbles-container"></div>
+            </div>
+            <div class="subtitle-badge animate-fade-up delay-3">EXHIBITION</div>
+
+            <p class="hero-desc animate-fade-up delay-4">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et
+                dolore magna aliqua. Ut enim ad minim veniam.
+            </p>
+
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section"
+        style="background-color: var(--primary-dark); color: var(--white); padding: 40px 0; text-align: center;">
+        <div class="container">
+            <h3 style="margin-bottom: 20px; font-weight: 300;">LIVE FEEDBACK</h3>
+            <div style="display: flex; justify-content: space-around; flex-wrap: wrap; gap: 30px;">
+                <div class="stat-item">
+                    <div class="stat-value" id="stat-visitors"
+                        style="font-size: 3rem; font-weight: 700; color: var(--primary-red);">0</div>
+                    <div class="stat-label">Visitors</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="stat-event" style="font-size: 3rem; font-weight: 700; color: #d8b4fe;">
+                        0.0</div>
+                    <div class="stat-label">Event Rating</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="stat-enjoyment"
+                        style="font-size: 3rem; font-weight: 700; color: #fed7aa;">0.0</div>
+                    <div class="stat-label">Enjoyment</div>
+                </div>
+            </div>
+            <div style="margin-top: 30px;">
+                <a href="evaluation.html" class="btn-eval"
+                    style="border: 2px solid var(--white); padding: 10px 20px; border-radius: 30px; display: inline-block;">Rate
+                    Us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Creative Areas Section -->
+    <section class="creative-areas-section">
+        <div class="container">
+            <div class="section-header animate-fade-up">
+                <div class="mini-tag">OUR</div>
+                <h2 class="section-title">CREATIVE <br> AREAS</h2>
+                <p class="section-desc">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut Lorem
+                </p>
+            </div>
+
+            <div class="grid-cards">
+                <!-- Card 1 -->
+                <div class="card">
+                    <div class="card-image-placeholder" style="background-color: #d8b4fe;"></div>
+                    <div class="card-footer">
+                        <h3>ANIMATION <br> & MOTION</h3>
+                        <a href="showcase.html?filter=animation" class="arrow-btn"><i
+                                class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="card">
+                    <div class="card-image-placeholder" style="background-color: #fca5a5;"></div>
+                    <div class="card-footer">
+                        <h3>GAME DESIGN</h3>
+                        <a href="showcase.html?filter=game" class="arrow-btn"><i
+                                class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="card">
+                    <div class="card-image-placeholder" style="background-color: #fed7aa;"></div>
+                    <div class="card-footer">
+                        <h3>E-BOOK</h3>
+                        <a href="showcase.html?filter=ebook" class="arrow-btn"><i
+                                class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="card">
+                    <div class="card-image-placeholder" style="background-color: #bae6fd;"></div>
+                    <div class="card-footer">
+                        <h3>WEB APPLICATION</h3>
+                        <a href="showcase.html?filter=web" class="arrow-btn"><i
+                                class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sponsors Section -->
+    <section class="sponsors-section">
+        <div class="container">
+            <h3 class="sponsors-title animate-fade-up">Our Beloved Sponsors</h3>
+            <div class="divider"></div>
+            <div class="sponsors-grid animate-fade-up delay-2">
+                <!-- Generative circles for sponsors -->
+                <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                <span class="dot"></span><span class="dot"></span>
+                <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <div class="copyright">
+                <i class="fa-regular fa-copyright"></i> Prince of Songkla University International College 2026
+            </div>
+            <div class="footer-center">
+                <strong>"Overcooked"</strong> Thesis Exhibition
+            </div>
+            <div class="social-icons">
+                <a href="#" class="icon-box instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="icon-box facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple Intersection Observer for scroll animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target); // Only animate once
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-fade-up').forEach((el) => {
+            observer.observe(el);
+        });
+    </script>
+    <script src="js/evaluation.js"></script>
+    <script>
+        // Init Stats
+        const stats = window.ExhibitionEval.getDisplayStats();
+
+        // Simple counter animation
+        function animateValue(obj, start, end, duration, decimals = 0) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                obj.innerHTML = (progress * (end - start) + start).toFixed(decimals);
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        animateValue(document.getElementById("stat-visitors"), 0, stats.visitors, 2000);
+        animateValue(document.getElementById("stat-event"), 0, parseFloat(stats.avgEventRating), 2000, 1);
+        animateValue(document.getElementById("stat-enjoyment"), 0, parseFloat(stats.avgEnjoyment), 2000, 1);
+
+        // Navbar active link logic (since links are hash, but we added a real page)
+        // ... (existing observer logic)
+
+        // Navbar active link logic (since links are hash, but we added a real page)
+        // ... (existing observer logic)
+    </script>
+    <script src="js/bubbles.js"></script>
+    <script src="js/navbar.js"></script>
+</body>
+
+</html>

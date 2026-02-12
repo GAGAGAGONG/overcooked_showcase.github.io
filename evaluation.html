@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluation - Overcooked Exhibition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="evaluation.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+
+    <!-- Reuse Navigation -->
+    <header class="navbar-area">
+        <div class="container navbar-container">
+            <div class="logo">
+                <img src="assets/img/overcooked_logo.png" alt="Overcooked Logo" class="nav-logo" style="height: 50px;">
+            </div>
+            <div class="hamburger">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="showcase.html">Showcase</a></li>
+                    <li><a href="activities.html">Activities</a></li>
+                    <li><a href="evaluation.html" class="active">Evaluation</a></li>
+                    <li class="dropdown">
+                        <a href="#" class="dropbtn">About Us</i></a>
+                        <div class="dropdown-content">
+                            <a href="aboutus-ourteam.html">Our Team</a>
+                            <a href="aboutus-ourEx.html">Our Exhibition</a>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="evaluation-page-wrapper">
+        <!-- Background Decoration -->
+
+        <img class="logo-opacity" src="assets/decoration/logo-stage/Logomark1.svg" alt="">
+
+
+        <!-- Start Screen -->
+        <div id="start-screen" class="start-screen">
+            <div class="ticket-container">
+                <div class="ticket-inner">
+                    <div class="start-content">
+                        <h1 class="page-title title-margin">EVALUATION</h1>
+                        <p class="start-description">
+                            Thank you for visiting "Overcooked" Exhibition.<br>
+                            Please take a moment to share your experience with us.<br>
+                            Your feedback helps us cook even better events in the future!
+                        </p>
+                        <button id="start-btn" class="start-btn">Start Evaluation</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="evaluation-container" id="evaluation-container" style="display: none;">
+            <!-- Header: Title & Progress -->
+            <div class="evaluation-header">
+                <h1 class="page-title">QUESTION</h1>
+                <div class="progress-container" id="progress-container">
+                    <!-- Icons mapped to 6 questions -->
+                    <img src="assets/decoration/logo-stage/Logomark1.svg" alt="Q1" id="q-icon-0" class="progress-icon">
+                    <img src="assets/decoration/logo-stage/Logomark1.svg" alt="Q2" id="q-icon-1" class="progress-icon">
+                    <img src="assets/decoration/logo-stage/Logomark1.svg" alt="Q3" id="q-icon-2" class="progress-icon">
+                    <img src="assets/decoration/logo-stage/Logomark1.svg" alt="Q4" id="q-icon-3" class="progress-icon">
+                    <img src="assets/decoration/logo-stage/Logomark1.svg" alt="Q5" id="q-icon-4" class="progress-icon">
+                    <img src="assets/decoration/logo-stage/Logomark1.svg" alt="Q6" id="q-icon-5" class="progress-icon">
+                </div>
+            </div>
+
+            <!-- Card: Content -->
+            <div class="card evaluation-card">
+                <div class="ticket-inner">
+                    <div id="wizard-content">
+                        <!-- Question Step -->
+                        <div id="question-step">
+                            <h2 id="question-text" class="question-text">How would you rate the experience?</h2>
+                            <div id="rating-options" class="rating-options-grid">
+                                <!-- Options injected by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Comment Step (Initially Hidden) -->
+                        <div id="comment-step" style="display: none;">
+                            <h2 class="question-text">Do you have any additional comments you would like to share?</h2>
+                            <h3 class="thai-subtitle">ข้อคิดเห็นหรือข้อเสนอแนะเพิ่มเติม</h3>
+                            <textarea id="comment-input" rows="5" placeholder="Anything"></textarea>
+                        </div>
+
+                        <!-- Success Step (Initially Hidden) -->
+                        <div id="success-step" style="display: none;" class="animate-fade-up success-container">
+                            <div class="success-icon"><i class="fa-solid fa-check"></i></div>
+                            <h3 class="success-title">Thank You!</h3>
+                            <p class="success-desc">Your feedback helps us cook better exhibitions.</p>
+                            <a href="index.html" class="home-btn">Back to Home</a>
+                        </div>
+                    </div>
+                </div>
+            </div> <!-- ticket-inner -->
+
+            <!-- Footer: Navigation -->
+            <div class="evaluation-footer">
+                <button id="prev-btn" class="prev-btn" disabled>← Previous</button>
+                <div class="right-actions">
+                    <button id="next-btn" class="next-btn">Next <i class="fa-solid fa-arrow-right"></i></button>
+                    <button id="submit-btn" class="submit-btn" style="display: none;">Submit</button>
+                </div>
+            </div>
+
+            <div class="admin-reset-container">
+                <small><a id="reset-data-link" class="admin-reset-link">Reset Data (Admin)</a></small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <div class="copyright">
+                <i class="fa-regular fa-copyright"></i> Prince of Songkla University International College 2026
+            </div>
+            <div class="footer-center">
+                <strong>"Overcooked"</strong> Thesis Exhibition
+            </div>
+            <div class="social-icons">
+                <a href="#" class="icon-box instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="icon-box facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/evaluation.js"></script>
+    <script src="js/evaluation-flow.js"></script>
+    <script src="js/navbar.js"></script>
+</body>
+
+</html>

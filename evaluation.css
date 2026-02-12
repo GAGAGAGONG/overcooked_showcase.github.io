@@ -1,0 +1,469 @@
+/* Evaluation Styles - Redesign (Overcooked Theme) */
+
+:root {
+    --primary-red: #ee2a26;
+    --primary-dark: #282828;
+    --bg-grey: #f2f2f3;
+    --white: #fff;
+    --shadow-offset: 8px;
+    --card-border: 4px solid var(--primary-dark);
+}
+
+body {
+    background-color: var(--primary-red);
+    /* Bold Red Background */
+    overflow-x: hidden;
+    font-family: 'Montserrat', 'FC Vision', sans-serif;
+    color: var(--primary-dark);
+}
+
+.evaluation-page-wrapper {
+    min-height: 90vh;
+    padding-bottom: 50px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Background Decoration (Logo Opacity) */
+.logo-opacity {
+    position: absolute;
+    top: 50%;
+    right: -10%;
+    width: 600px;
+    height: auto;
+    opacity: 0.1;
+    /* Slightly lower opacity on red */
+    z-index: 0;
+    transform: translateY(-50%) rotate(15deg);
+    pointer-events: none;
+    filter: brightness(0) invert(1);
+    /* Make it white on red bg */
+}
+
+/* =========================================
+   Universal Card/Ticket Style 
+   ========================================= */
+.ticket-container {
+    background-color: var(--white);
+    border: 4px solid var(--primary-dark);
+    border-radius: 20px;
+    box-shadow: none;
+    padding: 10px;
+    /* Outer padding for the double border look */
+    position: relative;
+    z-index: 10;
+    max-width: 700px;
+    width: 90%;
+    margin: 0 auto;
+}
+
+.ticket-inner {
+    border: 2px dashed #ccc;
+    /* Perforated/Recipe look */
+    border-radius: 12px;
+    padding: 40px;
+    background: #fff;
+    flex: 1;
+    /* Grow to fill parent */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Start Screen */
+.start-screen {
+    position: relative;
+    /* Changed from fixed to flow with wrapper */
+    z-index: 100;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.start-content {
+    text-align: center;
+    width: 100%;
+    max-width: 600px;
+}
+
+/* Typography Overrides for Theme */
+.page-title {
+    font-family: 'Montserrat', sans-serif;
+    /* Use Montserrat as requested */
+    font-size: 3.5rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    color: var(--white);
+    margin: 0 0 20px 0;
+    /* Hard Text Shadow REMOVED */
+    text-shadow: none;
+    -webkit-text-stroke: 3px var(--primary-dark);
+    paint-order: stroke fill;
+    /* Fix overlap artifacts */
+    letter-spacing: 2px;
+    transform: rotate(-3deg);
+    /* Slight tilt like the logo */
+}
+
+.start-content .page-title {
+    color: var(--primary-red);
+}
+
+.title-margin {
+    margin-bottom: 30px;
+}
+
+.start-description {
+    font-size: 1.1rem;
+    color: var(--primary-dark);
+    line-height: 1.6;
+    margin-bottom: 40px;
+    font-weight: 500;
+}
+
+/* Buttons (Game Style) */
+.start-btn,
+.next-btn,
+.submit-btn,
+.home-btn {
+    background-color: var(--bg-grey);
+    color: var(--primary-dark);
+    font-size: 1.2rem;
+    padding: 12px 40px;
+    border-radius: 12px;
+    border: 3px solid var(--primary-dark);
+    cursor: pointer;
+    font-weight: 800;
+    text-transform: uppercase;
+    box-shadow: none;
+    transition: all 0.1s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.start-btn:hover,
+.next-btn:hover:not(:disabled),
+.submit-btn:hover,
+.home-btn:hover {
+    transform: scale(1.05);
+    box-shadow: none;
+    background-color: var(--primary-dark);
+    color: var(--bg-grey);
+    border-color: var(--primary-red);
+    /* High contrast hover */
+}
+
+.start-btn:hover {
+    background-color: var(--primary-red);
+    color: var(--white);
+    border-color: var(--white);
+}
+
+.start-btn:active,
+.next-btn:active:not(:disabled),
+.submit-btn:active,
+.home-btn:active {
+    transform: scale(0.95);
+    box-shadow: none;
+}
+
+.start-btn:disabled,
+.next-btn:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+    border-color: #999;
+}
+
+
+/* =========================================
+   Evaluation Flow 
+   ========================================= */
+
+.evaluation-container {
+    max-width: 800px;
+    margin: 0 auto;
+    width: 100%;
+    padding-top: 20px;
+}
+
+/* Header Area (Icons) */
+.evaluation-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.evaluation-header .page-title {
+    font-size: 2.5rem;
+    /* Smaller than start screen */
+    margin-bottom: 15px;
+}
+
+/* Progress Icons */
+.progress-container {
+    display: flex;
+    gap: 10px;
+    background: var(--white);
+    padding: 10px 20px;
+    border-radius: 30px;
+    border: 4px solid var(--primary-dark);
+}
+
+.progress-icon {
+    width: 40px;
+    height: auto;
+    filter: grayscale(100%) brightness(0.7);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.progress-icon.completed {
+    filter: grayscale(0%) brightness(1);
+    transform: scale(1);
+}
+
+.progress-icon.current {
+    filter: grayscale(0%) brightness(1);
+    transform: scale(1.3);
+    transform: scale(1.3);
+    filter: drop-shadow(0 0 0 rgba(0, 0, 0, 0));
+}
+
+/* Evaluation Card (The Form) */
+/* Evaluation Card (The Form) */
+.evaluation-card {
+    /* Uses .ticket-container styles logically */
+    background-color: var(--white);
+    border: 4px solid var(--primary-dark);
+    border-radius: 20px;
+    box-shadow: none;
+    padding: 10px;
+    min-height: 400px;
+    position: relative;
+    display: flex;
+    /* Ensure inner ticket fills height */
+    flex-direction: column;
+}
+
+/* Question Styling */
+.question-text {
+    font-size: 1.8rem;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 30px;
+    color: var(--primary-dark);
+    line-height: 1.3;
+}
+
+.thai-subtitle {
+    text-align: center;
+    font-size: 1.1rem;
+    color: #666;
+    margin-top: -20px;
+    margin-bottom: 30px;
+}
+
+/* Rating Options */
+.rating-options-grid {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin: 30px 0;
+}
+
+.rating-option {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 4px solid var(--primary-dark);
+    background: #fff;
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+    cursor: pointer;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: none;
+}
+
+.rating-option:hover {
+    transform: translateY(-5px);
+    background-color: #f9f9f9;
+}
+
+.rating-option.selected {
+    background-color: var(--primary-red);
+    color: var(--white);
+    transform: scale(1.1);
+    box-shadow: none;
+    border-color: var(--primary-dark);
+}
+
+/* Input Fields */
+#comment-input {
+    width: 100%;
+    border: 4px solid var(--primary-dark);
+    border-radius: 12px;
+    padding: 20px;
+    font-family: inherit;
+    font-size: 1rem;
+    color: var(--primary-dark);
+    resize: none;
+    background-color: #f9f9f9;
+    box-shadow: none;
+}
+
+#comment-input:focus {
+    outline: none;
+    background-color: #fff;
+    border-color: var(--primary-dark);
+    border-width: 4px;
+}
+
+/* Footer Navigation */
+.evaluation-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 40px;
+    padding: 0 20px;
+}
+
+.prev-btn {
+    background: none;
+    border: none;
+    font-size: 1rem;
+    color: #666;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: underline;
+    transition: color 0.2s;
+}
+
+.prev-btn:hover:not(:disabled) {
+    color: var(--primary-dark);
+}
+
+.prev-btn:disabled {
+    color: #ccc;
+    text-decoration: none;
+    cursor: default;
+}
+
+/* Success Screen */
+.success-container {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.success-icon {
+    width: 90px;
+    height: 90px;
+    background-color: #d1fae5;
+    color: #059669;
+    font-size: 3rem;
+    border-radius: 50%;
+    /* Circle */
+    border: 3px solid var(--primary-dark);
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+    box-shadow: none;
+}
+
+.success-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 2.5rem;
+    color: var(--primary-dark);
+    margin-bottom: 10px;
+}
+
+.success-desc {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    color: #555;
+}
+
+.admin-reset-container {
+    margin-top: 20px;
+    opacity: 0.5;
+    font-size: 0.9rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .page-title {
+        font-size: 2.5rem;
+    }
+
+    .evaluation-container {
+        padding: 80px 10px 40px;
+        /* More top padding for navbar */
+    }
+
+    .ticket-container,
+    .evaluation-card {
+        width: 100%;
+    }
+
+    .ticket-inner {
+        padding: 20px;
+    }
+
+    .rating-option {
+        width: 50px;
+        height: 50px;
+        font-size: 1.1rem;
+    }
+}
+
+/* Rating Labels (Global) */
+.rating-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    width: 60px;
+    /* Match button width */
+}
+
+.rating-wrapper .rating-option {
+    margin-bottom: 5px;
+}
+
+.rating-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    text-transform: uppercase;
+    text-align: center;
+    white-space: nowrap;
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: auto;
+    min-width: 100px;
+    padding-top: 5px;
+}
+
+/* Grid Adjustment */
+.rating-options-grid {
+    gap: 25px;
+    margin-bottom: 60px;
+    /* Ensure space for labels */
+    align-items: flex-start;
+    /* Ensure alignment at top */
+}

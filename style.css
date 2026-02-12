@@ -1,0 +1,301 @@
+/* Global Styles */
+@font-face {
+    font-family: 'FC Vision';
+    src: url('fonts/transfonter.org-20260126-084956/fonts/subset-FCVision-Regular.woff2') format('woff2'),
+        url('fonts/transfonter.org-20260126-084956/fonts/subset-FCVision-Regular.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'FC Vision';
+    src: url('fonts/transfonter.org-20260126-084956/fonts/subset-FCVision-Bold.woff2') format('woff2'),
+        url('fonts/transfonter.org-20260126-084956/fonts/subset-FCVision-Bold.woff') format('woff');
+    font-weight: bold;
+    font-style: normal;
+}
+
+:root {
+    --primary-red: #ee2a26;
+    --primary-dark: #282828;
+    --text-color: #282828;
+    --white: #f2f2f3;
+    --bg-grey: #f2f2f3;
+    --font-main: 'FC Vision', 'Fredoka', sans-serif;
+    --card-border: 4px solid #282828;
+    --border-radius-large: 15px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-grey);
+    color: var(--text-color);
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s ease;
+}
+
+ul {
+    list-style: none;
+}
+
+/* Background Pattern (Halftone Effect) */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Creating a subtle dot pattern */
+    background-image: radial-gradient(#d1d1d1 1px, transparent 1px);
+    background-size: 20px 20px;
+    z-index: -1;
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+/* Navbar */
+.navbar-area {
+    background-color: var(--primary-dark);
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    /* Fix vertical alignment */
+}
+
+.nav-links a {
+    color: #e2e2e2;
+    /* Slightly brighter for better contrast on dark */
+    font-weight: 400;
+    font-size: 0.95rem;
+    position: relative;
+    /* For underline effect */
+    padding: 5px 0;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--primary-red);
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--white);
+}
+
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.nav-links a.active::after {
+    width: 0;
+    /* No underline for active button */
+}
+
+.nav-links a.active {
+    background-color: var(--primary-red);
+    padding: 5px 15px;
+    color: var(--white);
+    font-weight: 600;
+    border-radius: 4px;
+    /* Optional rounded corners */
+}
+
+/* Scrolled State */
+.navbar-area.scrolled {
+    padding: 10px 0;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    background-color: rgba(40, 40, 40, 0.95);
+    /* Slightly transparent */
+    backdrop-filter: blur(5px);
+    transition: all 0.3s ease;
+}
+
+/* Hamburger Menu */
+.hamburger {
+    display: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 5px;
+    z-index: 1001;
+    /* Above nav-links */
+}
+
+.bar {
+    width: 25px;
+    height: 3px;
+    background-color: var(--white);
+    transition: all 0.3s ease;
+}
+
+/* Responsive Navbar */
+@media (max-width: 768px) {
+    .hamburger {
+        display: flex;
+    }
+
+    .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        height: 100vh;
+        width: 70%;
+        background-color: var(--primary-dark);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 40px;
+        transition: right 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        z-index: 1000;
+        box-shadow: -5px 0 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .nav-links.active {
+        right: 0;
+    }
+
+    /* Hamburger Animation */
+    .hamburger.active .bar:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+
+    .hamburger.active .bar:nth-child(2) {
+        opacity: 0;
+    }
+
+    .hamburger.active .bar:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+}
+
+/* Footer */
+.site-footer {
+    background-color: #222;
+    color: #888;
+    padding: 40px 0;
+    font-size: 0.9rem;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer-center {
+    color: var(--white);
+}
+
+.social-icons {
+    display: flex;
+    gap: 15px;
+}
+
+.icon-box {
+    width: 35px;
+    height: 35px;
+    background: var(--primary-red);
+    color: var(--white);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 4px;
+}
+
+.icon-box.facebook {
+    background: #3b5998;
+}
+
+.icon-box.instagram {
+    background: #E1306C;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .footer-content {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+}
+
+/* Dropdown Menu */
+.dropdown {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: var(--primary-dark);
+    min-width: 180px;
+    box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    top: 100%;
+    /* Position below the link */
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 0 0 5px 5px;
+    padding: 10px 0;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+.dropdown-content a {
+    color: #e2e2e2 !important;
+    /* Force color to be visible on dark bg */
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    text-align: center;
+    font-size: 0.9rem;
+    font-weight: 400 !important;
+}
+
+.dropdown-content a:hover {
+    background-color: var(--primary-red);
+    color: var(--white) !important;
+}

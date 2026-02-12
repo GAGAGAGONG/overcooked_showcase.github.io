@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Overcooked Exhibition - Our Exhibition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Shared Styles -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Page Specific Styles -->
+    <link rel="stylesheet" href="aboutus-ourEx.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Navigation (Copied from index.html) -->
+    <header class="navbar-area">
+        <div class="container navbar-container">
+            <div class="logo">
+                <img src="assets/img/overcooked_logo.png" alt="Overcooked Logo" class="nav-logo" style="height: 50px;">
+            </div>
+            <div class="hamburger">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="showcase.html">Showcase</a></li>
+                    <li><a href="activities.html">Activities</a></li>
+                    <li><a href="evaluation.html">Evaluation</a></li>
+                    <li class="dropdown">
+                        <a href="#" class="dropbtn active">About Us</a>
+                        <div class="dropdown-content">
+                            <a href="aboutus-ourteam.html">Our Team</a>
+                            <a href="aboutus-ourEx.html">Our Exhibition</a>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero-ex">
+        <div class="hero-content animate-fade-up">
+            <div class="hero-title-wrapper">
+                <div class="tilted-label">OUR</div>
+                <h1 class="main-title">EXHIBITION</h1>
+            </div>
+            <p class="hero-subtitle delay-2">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
+                incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.
+            </p>
+        </div>
+    </section>
+
+    <!-- CONTENT CONTAINER -->
+    <div class="section-container">
+
+        <!-- ROW 1: Theme & Overview (Left) | Image (Right) -->
+        <div class="zigzag-row">
+            <div class="zigzag-text-group animate-fade-up delay-1">
+                <!-- Our Theme -->
+                <div class="text-block">
+                    <div class="ribbon-title"><span class="plus-icon">+</span> Our Theme</div>
+                    <p>
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
+                        incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
+                        quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+                    </p>
+                </div>
+
+                <!-- Exhibition Overview -->
+                <div class="text-block">
+                    <div class="ribbon-title"><span class="plus-icon">+</span> Exhibition Overview</div>
+                    <p>
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
+                        incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
+                        quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+                    </p>
+                </div>
+            </div>
+
+            <div class="zigzag-image animate-fade-up delay-2">
+                <div class="theme-image-placeholder">
+                    Image Placeholder
+                </div>
+            </div>
+        </div>
+
+        <!-- ROW 2: Image (Left) | Goals & Purpose (Right) -->
+        <div class="zigzag-row reverse-mobile"> <!-- reverse on mobile but normal here is Img Left, Text Right -->
+            <div class="zigzag-image animate-fade-up delay-1">
+                <div class="theme-image-placeholder">
+                    Image Placeholder
+                </div>
+            </div>
+
+            <div class="zigzag-text-group text-right-align animate-fade-up delay-2">
+                <!-- Helper class for right alignment visual -->
+                <!-- Exhibition Goals -->
+                <div class="text-block">
+                    <div class="ribbon-title"><span class="plus-icon">+</span> Exhibition Goals</div>
+                    <p>
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
+                        incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.
+                    </p>
+                </div>
+
+                <!-- Exhibition Purpose -->
+                <div class="text-block">
+                    <div class="ribbon-title"><span class="plus-icon">+</span> Exhibition Purpose</div>
+                    <p>
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
+                        incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Video Section -->
+        <div class="video-section">
+            <div class="video-placeholder">
+                <div class="play-button">
+                    <i class="fa-solid fa-play"></i>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer (Copied from index.html) -->
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <div class="copyright">
+                <i class="fa-regular fa-copyright"></i> Prince of Songkla University International College 2026
+            </div>
+            <div class="footer-center">
+                <strong>"Overcooked"</strong> Thesis Exhibition
+            </div>
+            <div class="social-icons">
+                <a href="#" class="icon-box instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="icon-box facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Use shared index.css animation classes
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-fade-up').forEach((el) => {
+            observer.observe(el);
+        });
+    </script>
+    <script src="js/navbar.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Showcase - Overcooked Exhibition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Fredoka+One&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="showcase.css">
+
+</head>
+
+<body>
+
+    <!-- Reuse Navigation -->
+    <header class="navbar-area">
+        <div class="container navbar-container">
+            <div class="logo">
+                <img src="assets/img/overcooked_logo.png" alt="Overcooked Logo" class="nav-logo" style="height: 50px;">
+            </div>
+            <div class="hamburger">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="showcase.html" class="active">Showcase</a></li>
+                    <li><a href="activities.html">Activities</a></li>
+                    <li><a href="evaluation.html">Evaluation</a></li>
+                    <li class="dropdown">
+                        <a href="#" class="dropbtn">About Us </a>
+                        <div class="dropdown-content">
+                            <a href="aboutus-ourteam.html">Our Team</a>
+                            <a href="aboutus-ourEx.html">Our Exhibition</a>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Header Section -->
+    <section class="showcase-header">
+        <div class="header-graphic-container">
+            <img src="assets/decoration/ourDishes.svg" alt="Our Dishes">
+        </div>
+
+        <p class="section-desc">
+            Explore our menu of creative works, served hot and fresh. From spicy mobile games to sweet animated stories,
+            we have something for everyone's taste.
+        </p>
+    </section>
+    <!-- Showcase Section -->
+    <section class="showcase-section" id="showcase-section">
+
+        <!-- Filter Buttons -->
+        <div class="filter-container">
+            <button class="filter-btn active" data-filter="all"><span>All</span></button>
+            <button class="filter-btn" data-filter="ebook"><span>E-Book</span></button>
+            <button class="filter-btn" data-filter="game"><span>Game Design</span></button>
+            <button class="filter-btn" data-filter="animation"><span>Animation & Motion</span></button>
+            <button class="filter-btn" data-filter="ar"><span>AR</span></button>
+            <button class="filter-btn" data-filter="web"><span>Web Application</span></button>
+        </div>
+
+        <div class="showcase-grid">
+            <!-- 9 Items: 2 E-Book, 3 Game, 2 Animation, 1 AR, 1 Web -->
+
+            <!-- 1. E-Book -->
+            <a href="template/solo/workshow-indi.html" class="showcase-card" data-category="ebook">
+                <div class="card-thumbnail thumb-ebook"><i class="fa-solid fa-book-open"></i></div>
+                <div class="card-content">
+                    <div class="card-icons">
+                        <div class="c-icon"><i class="fa-regular fa-user"></i></div>
+                    </div>
+                    <h3 class="card-title">Cannalearn</h3>
+                    <p class="card-desc">An interactive e-book exploring the culinary arts of the future.</p>
+                </div>
+            </a>
+
+            <!-- 2. E-Book -->
+            <div class="showcase-card" data-category="ebook">
+                <div class="card-thumbnail thumb-ebook"><i class="fa-solid fa-book-reader"></i></div>
+                <div class="card-content">
+                    <div class="card-icons">
+                        <div class="c-icon"><i class="fa-regular fa-user"></i></div>
+                    </div>
+                    <h3 class="card-title">Spice Tales</h3>
+                    <p class="card-desc">Digital storytelling experience about history of spices.</p>
+                </div>
+            </div>
+
+            <!-- 3. Game -->
+            <div class="showcase-card" data-category="game">
+                <div class="card-thumbnail thumb-game"><i class="fa-solid fa-gamepad"></i></div>
+                <div class="card-content">
+                    <div class="card-icons">
+                        <div class="c-icon"><i class="fa-solid fa-gamepad"></i></div>
+                    </div>
+                    <h3 class="card-title">Kitchen Rush</h3>
+                    <p class="card-desc">Fast-paced cooking simulation game for mobile.</p>
+                </div>
+            </div>
+
+            <!-- 4. Game -->
+            <div class="showcase-card" data-category="game">
+                <div class="card-thumbnail thumb-game"><i class="fa-solid fa-puzzle-piece"></i></div>
+                <div class="card-content">
+                    <div class="card-icons">
+                        <div class="c-icon"><i class="fa-solid fa-puzzle-piece"></i></div>
+                    </div>
+                    <h3 class="card-title">Food Puzzle</h3>
+                    <p class="card-desc">Match-3 casual game with food ingredients.</p>
+                </div>
+            </div>
+
+            <!-- 5. Game -->
+            <div class="showcase-card" data-category="game">
+                <div class="card-thumbnail thumb-game"><i class="fa-solid fa-ghost"></i></div>
+                <div class="card-content">
+                    <div class="card-icons">
+                        <div class="c-icon"><i class="fa-solid fa-ghost"></i></div>
+                    </div>
+                    <h3 class="card-title">Ghost Chef</h3>
+                    <p class="card-desc">A spooky adventure in a haunted restaurant.</p>
+                </div>
+            </div>
+
+            <!-- 6. Animation -->
+            <div class="showcase-card" data-category="animation">
+                <div class="card-thumbnail thumb-anim"><i class="fa-solid fa-film"></i></div>
+                <div class="card-content">
+                    <div class="card-icons">
+                        <div class="c-icon"><i class="fa-solid fa-film"></i></div>
+                        <div class="c-icon"><i class="fa-solid fa-video"></i></div>
+                    </div>
+                    <h3 class="card-title">Rolling Dough</h3>
+                    <p class="card-desc">Short 2D animation about a bagel's journey.</p>
+                </div>
+            </div>
+
+            <!-- 7. Animation -->
+            <div class="showcase-card" data-category="animation">
+                <div class="card-thumbnail thumb-anim"><i class="fa-solid fa-video"></i></div>
+                <div class="card-content">
+                    <div class="card-icons">
+                        <div class="c-icon"><i class="fa-solid fa-video"></i></div>
+                    </div>
+                    <h3 class="card-title">Sizzle Reel</h3>
+                    <p class="card-desc">Motion graphics showcase of cooking techniques.</p>
+                </div>
+            </div>
+
+            <!-- 8. AR -->
+            <div class="showcase-card" data-category="ar">
+                <div class="card-thumbnail thumb-ar"><i class="fa-brands fa-unity"></i></div>
+                <div class="card-content">
+                    <div class="card-icons">
+                        <div class="c-icon"><i class="fa-brands fa-unity"></i></div>
+                    </div>
+                    <h3 class="card-title">Menu Alive</h3>
+                    <p class="card-desc">Augmented Reality app to see food in 3D before ordering.</p>
+                </div>
+            </div>
+
+            <!-- 9. Web -->
+            <div class="showcase-card" data-category="web">
+                <div class="card-thumbnail thumb-web"><i class="fa-solid fa-globe"></i></div>
+                <div class="card-content">
+                    <div class="card-icons">
+                        <div class="c-icon"><i class="fa-solid fa-code"></i></div>
+                    </div>
+                    <h3 class="card-title">Order Up</h3>
+                    <p class="card-desc">Web-based restaurant management platform.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <div class="copyright">
+                <i class="fa-regular fa-copyright"></i> Prince of Songkla University International College 2026
+            </div>
+            <div class="footer-center">
+                <strong>"Overcooked"</strong> Thesis Exhibition
+            </div>
+            <div class="social-icons">
+                <a href="#" class="icon-box instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="icon-box facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/showcase.js"></script>
+    <script src="js/navbar.js"></script>
+</body>
+
+</html>

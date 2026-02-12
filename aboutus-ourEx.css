@@ -1,0 +1,221 @@
+/* CSS Variables */
+:root {
+    --red: #ee2a26;
+    --dark: #282828;
+    --light: #f2f2f3;
+}
+
+/* Global Reset */
+body {
+    background-color: var(--dark);
+    color: var(--white);
+    overflow-x: hidden;
+    /* Prevent horizontal scroll */
+}
+
+/* HERO SECTION (Same structure as Team page) */
+.hero-ex {
+    height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--light);
+    color: var(--dark);
+    position: relative;
+    overflow: hidden;
+    /* Starburst pattern simulation */
+    background-image:
+        repeating-conic-gradient(var(--light) 0 15deg,
+            #e0e0e0 15deg 30deg);
+}
+
+.hero-content {
+    text-align: center;
+    position: relative;
+    z-index: 10;
+}
+
+.hero-title-wrapper {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 1rem;
+}
+
+.tilted-label {
+    background-color: var(--red);
+    color: var(--light);
+    padding: 5px 15px;
+    font-weight: 700;
+    font-size: 1.5rem;
+    transform: rotate(-5deg);
+    display: inline-block;
+    position: absolute;
+    top: -20px;
+    left: 45%;
+    z-index: 1;
+}
+
+.main-title {
+    font-size: 5rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 1;
+    margin: 0;
+    color: var(--dark);
+    position: relative;
+    z-index: 2;
+}
+
+.hero-subtitle {
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin: 20px auto 0;
+    line-height: 1.5;
+}
+
+/* CONTENT SECTIONS */
+.section-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 20px;
+}
+
+/* General Section Title with Ribbon */
+.ribbon-title {
+    background-color: var(--red);
+    color: var(--light);
+    padding: 5px 25px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    display: inline-block;
+    /* Ribbon shape */
+    clip-path: polygon(0 0, 100% 0, 95% 50%, 100% 100%, 0 100%);
+    margin-bottom: 20px;
+}
+
+.plus-icon {
+    margin-right: 10px;
+    font-weight: bold;
+}
+
+/* ZIGZAG LAYOUT */
+.zigzag-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+    margin-bottom: 100px;
+}
+
+.zigzag-text-group {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.text-block p {
+    line-height: 1.6;
+    color: #ccc;
+}
+
+.zigzag-image {
+    width: 100%;
+}
+
+.theme-image-placeholder {
+    width: 100%;
+    height: 400px;
+    /* Taller to match grouped text */
+    background-color: #d1d5db;
+    /* Grey placeholder */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #555;
+    border-radius: 5px;
+    background-image: url('assets/img/placeholder_group.jpg');
+    /* If user had one, for now color */
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    cursor: pointer;
+}
+
+.theme-image-placeholder:hover {
+    transform: scale(1.02);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+
+/* Right alignment specific helper */
+.text-right-align {
+    /* Align blocks to the right visually? 
+       Reference image shows texts are right aligned or just the container is on the right. 
+       The ribbon is left-aligned relative to text usually, but looking at reference (bottom right), 
+       the ribbon is aligned with the text block. 
+       Let's keep text left aligned inside the block, but valid for the column. */
+    text-align: left;
+}
+
+/* Note: The reference image shows the bottom text group (Goals/Purpose) on the right side.
+   The text inside seems standard left aligned or justified. 
+   The ribbons are at the start of the text block. */
+
+
+/* Video Section */
+.video-section {
+    text-align: center;
+    margin-bottom: 80px;
+}
+
+.video-placeholder {
+    width: 100%;
+    max-width: 800px;
+    height: 450px;
+    background-color: #d1d5db;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.video-placeholder:hover {
+    transform: scale(1.01);
+}
+
+.play-button {
+    width: 60px;
+    height: 60px;
+    background-color: rgba(0, 0, 0, 0.5);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 24px;
+    transition: all 0.3s ease;
+}
+
+.video-placeholder:hover .play-button {
+    background-color: var(--red);
+    transform: scale(1.1);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .zigzag-row {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    /* Order change for mobile: Image always on top or bottom? 
+       Standard usually Image Top or Bottom. 
+       Let's keep natural order: 
+       Row 1: Text then Image -> Mobile: Text then Image
+       Row 2: Image then Text -> Mobile: Image then Text
+    */
+}

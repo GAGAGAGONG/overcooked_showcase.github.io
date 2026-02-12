@@ -1,0 +1,309 @@
+/* CSS Variables */
+:root {
+    --red: #ee2a26;
+    --dark: #282828;
+    --light: #f2f2f3;
+}
+
+/* Global Page Reset / Defaults inherited from style.css, specific additions here */
+body {
+    background-color: var(--dark);
+    /* Default dark bg for the team page content */
+    color: var(--white, #f2f2f3);
+}
+
+/* HERO SECTION */
+.hero-team {
+    height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--light);
+    color: var(--dark);
+    position: relative;
+    overflow: hidden;
+    /* Starburst pattern simulation using gradients */
+    background-image:
+        repeating-conic-gradient(var(--light) 0 15deg,
+            var(--red), 15deg 30deg);
+}
+
+.hero-content {
+    text-align: center;
+    position: relative;
+    z-index: 10;
+}
+
+.hero-title-wrapper {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 1rem;
+}
+
+/* Red tilted label behind "MEET" */
+.tilted-label {
+    background-color: var(--red);
+    color: var(--light);
+    padding: 5px 15px;
+    font-weight: 700;
+    font-size: 1.5rem;
+    transform: rotate(-5deg);
+    display: inline-block;
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-5deg);
+    z-index: 1;
+    white-space: nowrap;
+}
+
+.main-title {
+    font-size: 5rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 1;
+    margin: 0;
+    position: relative;
+    z-index: 2;
+    color: var(--dark);
+}
+
+.hero-subtitle {
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin: 20px auto 0;
+    line-height: 1.5;
+}
+
+/* CONTENT SECTIONS SHARED */
+.section-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 20px;
+}
+
+/* SUPERVISORS SECTION */
+.supervisors-section {
+    background-color: var(--dark);
+    text-align: center;
+}
+
+.section-title-wrapper {
+    margin-bottom: 50px;
+    display: inline-block;
+    position: relative;
+}
+
+.ribbon-title {
+    background-color: var(--red);
+    color: var(--light);
+    padding: 10px 40px;
+    font-size: 2rem;
+    font-weight: 700;
+    clip-path: polygon(0 0, 100% 0, 95% 50%, 100% 100%, 0 100%, 5% 50%);
+    display: inline-block;
+    transform: rotate(-2deg);
+}
+
+.supervisors-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+.supervisor-card {
+    background-color: #fceceb;
+    /* Light beige/pinkish placeholder from image */
+    border-radius: 10px;
+    overflow: hidden;
+    padding-bottom: 20px;
+    height: 350px;
+    /* Placeholder height */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.supervisor-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+}
+
+.supervisor-card .placeholder-img {
+    width: 100%;
+    height: 100%;
+    background-color: #ddd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #888;
+    transition: background-color 0.3s ease, transform 0.5s ease;
+}
+
+.supervisor-card:hover .placeholder-img {
+    background-color: #d0d0d0;
+    transform: scale(1.05);
+    /* Slight zoom on image */
+}
+
+/* MEMBERS SECTION */
+.members-section {
+    background-color: var(--dark);
+    text-align: center;
+    padding-top: 20px;
+}
+
+.members-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    /* 2 columns as per reference image (sometimes 2 wide) or 4 wide? Image shows 2 wide columns */
+    /* Looking at the image, it looks like a grid of cards, maybe 2 per row or 4 per row depending on width.
+       The image shows 2 columns of large cards or 4 columns small. Let's do 2 columns for now like the reference "Our Members" section which has 2 rows visible in the crop. 
+       Actually, second image shows 2 wide cards. I'll stick to a responsive grid. */
+    gap: 30px;
+}
+
+@media (min-width: 900px) {
+    .members-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* MEMBER CARD (Based on Creator Card) */
+.member-card {
+    background: var(--light);
+    /* Was white in creator card, but using light/white here */
+    border-radius: 20px;
+    box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.8);
+    overflow: hidden;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    border: none;
+    transform: none;
+    padding: 0;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    background-color: #ffffff;
+    /* Explicit white background for card content vs dark page */
+}
+
+.member-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 12px 12px 0 var(--red);
+}
+
+.card-image-container {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    /* Square image like creator card */
+    background-color: #DCE0E5;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.profile-link-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 45px;
+    height: 45px;
+    background-color: var(--dark);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    transition: transform 0.2s;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.profile-link-btn:hover {
+    transform: scale(1.1);
+}
+
+.card-content {
+    padding: 30px 20px;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.member-name {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--dark);
+    margin-bottom: 5px;
+    font-family: 'Fredoka', sans-serif;
+    /* Ensuring consistency */
+}
+
+.member-role {
+    font-size: 0.95rem;
+    color: #777;
+    margin-bottom: 25px;
+    font-weight: 400;
+    text-transform: capitalize;
+}
+
+.socials {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.social-btn {
+    width: 40px;
+    height: 40px;
+    background-color: var(--dark);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    border-radius: 4px;
+    transition: transform 0.2s;
+}
+
+.social-btn:hover {
+    transform: translateY(-3px);
+    background-color: var(--red);
+}
+
+/* SPONSORS SECTION */
+.sponsors-section-team {
+    background-color: var(--white);
+    padding: 60px 0;
+    text-align: center;
+    color: var(--dark);
+}
+
+.sponsors-placeholder {
+    height: 100px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    align-items: center;
+}
+
+.sponsor-dot {
+    width: 20px;
+    height: 20px;
+    background-color: #ccc;
+    border-radius: 50%;
+}
